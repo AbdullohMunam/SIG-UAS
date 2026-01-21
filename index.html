@@ -127,6 +127,29 @@
         gap: 1rem;
       }
 
+      .navbar-menu {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-right: 1rem;
+      }
+
+      .nav-link {
+        color: white;
+        text-decoration: none;
+        padding: 0.6rem 1rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: var(--transition);
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+      }
+
       .dark-mode-toggle {
         background: rgba(255, 255, 255, 0.2);
         border: 2px solid rgba(255, 255, 255, 0.3);
@@ -302,6 +325,59 @@
         color: var(--gray-700);
         font-size: 0.9rem;
         margin-top: 0.5rem;
+      }
+
+      /* Technology Stack */
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .tech-card {
+        background: var(--bg-section);
+        border-radius: var(--radius);
+        padding: 1.8rem 1.2rem;
+        text-align: center;
+        transition: var(--transition);
+        border: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .tech-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .tech-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-size: 2.5rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        transition: var(--transition);
+      }
+
+      .tech-card:hover .tech-icon {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .tech-card h4 {
+        color: var(--primary);
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .tech-card p {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
       }
 
       /* Benefits */
@@ -674,6 +750,17 @@
           min-width: 44px;
         }
 
+        .nav-link span {
+          display: none;
+        }
+
+        .nav-link {
+          padding: 0.6rem;
+          min-width: 44px;
+          display: flex;
+          justify-content: center;
+        }
+
         header {
           padding: 6rem 1rem 3rem;
           margin-top: 60px;
@@ -714,6 +801,9 @@
         <span>Peta Rumah Makan Arjowinangun</span>
       </a>
       <div class="header-actions">
+        <nav class="navbar-menu">
+          <a href="map.html" class="nav-link"><i class="fas fa-map"></i> <span>Lihat Peta</span></a>
+        </nav>
         <button class="dark-mode-toggle" id="darkModeToggle">
           <i class="fas fa-moon"></i>
           <span>Dark Mode</span>
@@ -732,22 +822,67 @@
 
     <div class="container">
       <!-- Deskripsi Proyek -->
-      <section class="section">
+      <section class="section" id="deskripsi">
         <h2><i class="fas fa-info-circle"></i> Deskripsi Proyek</h2>
         <p>
           Kelurahan Arjowinangun merupakan wilayah di Kota Malang dengan aktivitas ekonomi lokal yang cukup berkembang, khususnya pada sektor kuliner. Peta tematik ini menampilkan persebaran rumah makan di Kelurahan Arjowinangun untuk memberikan gambaran spasial mengenai lokasi tempat makan terhadap jaringan jalan dan batas wilayah, sebagai informasi pendukung analisis dan perencanaan wilayah.
         </p>
+      </section>
 
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-number">10</div><div class="stat-label">Rumah Makan</div></div>
-          <div class="stat-card"><div class="stat-number">11</div><div class="stat-label">Layer Peta</div></div>
-          <div class="stat-card"><div class="stat-number">100%</div><div class="stat-label">Data Terverifikasi</div></div>
-          <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">Akses Online</div></div>
+      <!-- Teknologi yang Digunakan -->
+      <section class="section" id="teknologi">
+        <h2><i class="fas fa-code"></i> Teknologi yang Digunakan</h2>
+        <p style="margin-bottom: 2rem; color: var(--text-secondary);">
+          Proyek WebGIS ini dibangun menggunakan berbagai teknologi modern untuk menghasilkan peta interaktif yang responsif dan user-friendly.
+        </p>
+        <div class="tech-grid">
+          <div class="tech-card">
+            <div class="tech-icon" style="background: linear-gradient(135deg, #e34c26, #f06529);">
+              <i class="fab fa-html5"></i>
+            </div>
+            <h4>HTML5</h4>
+            <p>Struktur halaman web</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon" style="background: linear-gradient(135deg, #264de4, #2965f1);">
+              <i class="fab fa-css3-alt"></i>
+            </div>
+            <h4>CSS3</h4>
+            <p>Styling dan desain responsif</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon" style="background: linear-gradient(135deg, #f0db4f, #f7df1e);">
+              <i class="fab fa-js"></i>
+            </div>
+            <h4>JavaScript</h4>
+            <p>Interaktivitas dan logika</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon" style="background: linear-gradient(135deg, #1f6b75, #3eacad);">
+              <i class="fas fa-map"></i>
+            </div>
+            <h4>OpenLayers</h4>
+            <p>Library peta interaktif</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon" style="background: linear-gradient(135deg, #3fae2a, #5cb85c);">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <h4>QGIS</h4>
+            <p>Pengolahan data spasial</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon" style="background: linear-gradient(135deg, #0078d4, #00a4ef);">
+              <i class="fas fa-database"></i>
+            </div>
+            <h4>GeoJSON</h4>
+            <p>Format data geografis</p>
+          </div>
         </div>
       </section>
 
       <!-- Tujuan & Manfaat -->
-      <section class="section">
+      <section class="section" id="tujuan">
         <h2><i class="fas fa-bullseye"></i> Tujuan & Manfaat</h2>
         <div class="benefits-grid">
           <div class="benefit-card"><h3><i class="fas fa-utensils"></i> Identifikasi Sebaran</h3><p>Memetakan distribusi rumah makan di wilayah Arjowinangun.</p></div>
@@ -771,24 +906,22 @@
       </section>
 
       <!-- Peta Interaktif -->
-      <section class="section">
+      <section class="section" id="peta">
         <h2><i class="fas fa-map-marked-alt"></i> Peta Interaktif</h2>
         <p>
           Klik gambar di bawah untuk membuka peta tematik interaktif lengkap dengan fitur pencarian, pengukuran, dan popup informasi.
         </p>
 
-        <div class="map-preview" onclick="window.open('map.html', '_blank')">
+        <div class="map-preview" onclick="window.location.href='map.html'">
           <img src="images/preview-webgis.png" alt="Preview Peta Arjowinangun" />
           <div class="map-overlay">
-            <h3><i class="fas fa-external-link-alt"></i> Buka Peta Interaktif</h3>
+            <h3><i class="fas fa-map"></i> Buka Peta Interaktif</h3>
             <p>Jelajahi 10 rumah makan dengan layer peta lengkap</p>
           </div>
         </div>
 
         <div class="btn-group">
-          <a href="map.html" target="_blank" class="btn btn-primary"><i class="fas fa-map"></i> Buka Peta Sekarang</a>
-          <button class="btn btn-outline" id="downloadDataBtn"><i class="fas fa-download"></i> Unduh Data</button>
-          <button class="btn btn-outline" id="downloadAnalysisBtn"><i class="fas fa-file-pdf"></i> Laporan Analisis</button>
+          <a href="map.html" class="btn btn-primary"><i class="fas fa-map"></i> Buka Peta Sekarang</a>
         </div>
 
         <!-- Daftar Rumah Makan -->
@@ -979,6 +1112,24 @@
       }
 
       document.addEventListener("DOMContentLoaded", function () {
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav-link[href^="#"]').forEach(link => {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+              const headerOffset = 100;
+              const elementPosition = targetElement.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+              });
+            }
+          });
+        });
+
         // Dark Mode Toggle
         const darkModeToggle = document.getElementById('darkModeToggle');
         const body = document.body;
